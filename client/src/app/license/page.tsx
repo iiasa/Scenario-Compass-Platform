@@ -1,9 +1,10 @@
 import { Heading } from "@/components/custom/heading";
-import { cn } from "@/lib/utils";
+import { cn, CONTENT_LINK_CLASS } from "@/lib/utils";
 import { Navbar } from "@/components/layout/navbar/navbar";
 import Image from "next/image";
 import Link from "next/link";
 import { LongCitation } from "@/components/custom/citation";
+import { EmbargoTermsText } from "@/components/custom/embargo-notice";
 
 export default function LicensePage() {
   return (
@@ -39,26 +40,26 @@ export default function LicensePage() {
           <h2 className="text-xl leading-7 text-black">
             Copyright 2026 IIASA and contributing modeling teams
           </h2>
-          <p className="text-black">
-            This website contains scenario data associated with unpublished research and a
-            manuscript currently under peer review.
-          </p>
-          <p className="text-black">
-            The data may be used for scientific research purposes. However, users must strictly
-            adhere to the applicable{" "}
-            <Link
-              href="https://www.nature.com/nature-portfolio/editorial-policies/press-and-embargo-policies"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              Nature editorial policies and embargo rules
-            </Link>{" "}
-            until the manuscript has been formally published.
-          </p>
+          <div className="text-black">
+            <EmbargoTermsText />
+          </div>
           <p className="text-black">Please use the following citation when using the data:</p>
 
           <LongCitation />
+
+          <p className="text-black">
+            After publication of the associated manuscript, the embargo will be lifted and the
+            scenario ensemble will be released under a license similar to the{" "}
+            <Link
+              href="https://data.ece.iiasa.ac.at/ar6/#/license"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={CONTENT_LINK_CLASS}
+            >
+              AR6 scenario ensemble
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </>
