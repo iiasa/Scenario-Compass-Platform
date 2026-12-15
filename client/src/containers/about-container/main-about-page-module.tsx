@@ -16,7 +16,7 @@ export default function MainAboutPageModule() {
             <h3 id="embargo-notification" className="text-2xl leading-8 font-bold text-stone-900">
               {EMBARGO_NOTICE_HEADING}
             </h3>
-            <EmbargoNoticeText />
+            <EmbargoNoticeText showLicenseLink />
           </div>
           <div className="flex flex-col gap-4">
             <h3 id="releases" className="text-2xl leading-8 font-bold text-stone-900">
