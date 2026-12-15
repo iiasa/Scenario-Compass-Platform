@@ -40,9 +40,7 @@ export default function LicensePage() {
           <h2 className="text-xl leading-7 text-black">
             Copyright 2026 IIASA and contributing modeling teams
           </h2>
-          <div className="text-black">
-            <EmbargoTermsText />
-          </div>
+          <EmbargoTermsText className="text-black" />
           <p className="text-black">Please use the following citation when using the data:</p>
 
           <LongCitation />
