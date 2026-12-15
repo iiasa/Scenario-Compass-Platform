@@ -1,4 +1,5 @@
 import { Heading } from "@/components/custom/heading";
+import { Resource, ResourceCards } from "@/components/custom/resource-cards";
 import { Navbar } from "@/components/layout/navbar/navbar";
 import { EXTERNAL_PATHS } from "@/lib/paths";
 import { CONTENT_LINK_CLASS } from "@/lib/utils";
@@ -11,6 +12,21 @@ const MAGICC_2026 = "MAGICC (v7.6.0a3)";
 const VETTING_CRITERIA_URL = "https://scenario-evaluation-criteria.iamconsortium.org/2026.08.03/";
 const SCENARIO_COMPASS_DOCS_URL = "https://scenariocompass.readthedocs.io/";
 const CATEGORIES_PATH = "/methodology/categories";
+const CHANGELOG_URL =
+  "https://github.com/iiasa/scenariocompass-workflow/issues?q=is%3Aissue+label%3A%22release+v2.1%22";
+
+const RESOURCES: Resource[] = [
+  {
+    title: "Release history",
+    description: "The full release history of the SCI ensemble on Zenodo",
+    href: `https://doi.org/${ZENODO_CONCEPT_DOI}`,
+  },
+  {
+    title: "Download",
+    description: "Download snapshot files of the scenario ensemble",
+    href: EXTERNAL_PATHS.IIASA_DOWNLOAD,
+  },
+];
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -179,16 +195,20 @@ export default function ReleasesContainer() {
       </div>
       <section className="flex w-full flex-col items-center bg-white">
         <div className="content-container flex max-w-[846px] flex-col gap-12 py-24 pb-10">
-          <div className="flex flex-col gap-2 text-black">
+          <ResourceCards resources={RESOURCES} />
+          <section className="flex flex-col gap-4 text-black">
+            <h2 className="text-3xl leading-9 font-bold text-stone-900">
+              Current scenario ensemble
+            </h2>
             <p>
-              You can find the full release history on{" "}
-              <ExternalLink href={`https://doi.org/${ZENODO_CONCEPT_DOI}`}>Zenodo</ExternalLink>.
+              Scenarios are continuously added to the &ldquo;live database&rdquo; of available
+              scenarios.
             </p>
             <p>
-              Snapshot files can be downloaded{" "}
-              <ExternalLink href={EXTERNAL_PATHS.IIASA_DOWNLOAD}>here</ExternalLink>.
+              You can see a list of corrections and updates of previously released scenarios via the
+              corresponding <ExternalLink href={CHANGELOG_URL}>GitHub repo</ExternalLink>.
             </p>
-          </div>
+          </section>
           {RELEASES.map((release) => (
             <article key={release.doi} className="flex flex-col gap-4 text-black">
               <div className="flex flex-col gap-2">
