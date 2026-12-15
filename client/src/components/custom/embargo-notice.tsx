@@ -5,9 +5,9 @@ import { CONTENT_LINK_CLASS } from "@/lib/utils";
 
 export const EMBARGO_NOTICE_HEADING = "Embargo Notification";
 
-export function EmbargoTermsText() {
+export function EmbargoTermsText({ className }: { className?: string }) {
   return (
-    <p>
+    <p className={className}>
       The SCI scenario ensemble is currently under embargo while the associated manuscript is under
       review. The data may be used for scientific research purposes. However, it is not allowed to
       redistribute the scenario data, and users must strictly adhere to the applicable{" "}
@@ -15,7 +15,7 @@ export function EmbargoTermsText() {
         href="https://www.nature.com/nature-portfolio/editorial-policies/press-and-embargo-policies"
         target="_blank"
         rel="noopener noreferrer"
-        className="underline"
+        className={CONTENT_LINK_CLASS}
       >
         Nature editorial policies and embargo rules
       </Link>{" "}
